@@ -1,0 +1,30 @@
+name: cafe_pyoryugi
+description: "카페표류기 — 테마별(숲/바다/도시) 제주 카페 검색 MVP"
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+  shared_preferences: ^2.2.3
+  google_maps_flutter: ^2.6.1
+  url_launcher: ^6.2.6
+  # Firebase Analytics는 선택사항입니다. 붙이고 싶으면 아래 주석 해제하고
+  # `flutterfire configure`로 프로젝트를 연결한 뒤 lib/services/analytics_service.dart의
+  # AnalyticsService를 FirebaseAnalyticsService로 바꿔주세요.
+  # firebase_core: ^2.32.0
+  # firebase_analytics: ^10.10.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
