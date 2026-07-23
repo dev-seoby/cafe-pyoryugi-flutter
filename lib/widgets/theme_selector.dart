@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+
 import '../models/cafe.dart';
 import '../theme/app_theme.dart';
 
-/// null = "전체" 선택 상태를 의미합니다.
+/// 홈 화면 상단의 투어 테마 필터 칩. null = "전체" 선택 상태.
 class ThemeSelector extends StatelessWidget {
   final CafeTheme? selected;
   final ValueChanged<CafeTheme?> onChanged;
@@ -15,45 +16,39 @@ class ThemeSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final chips = <Widget>[
-      _buildChip(context, label: '전체', value: null, color: AppColors.brand),
-      for (final theme in CafeTheme.values)
-        _buildChip(
-          context,
-          label: theme.label,
-          value: theme,
-          color: AppColors.themeColor(theme),
-        ),
-    ];
-
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Row(children: chips),
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Row(
+        children: [
+          _chip(label: '전체', value: null),
+          for (final theme in CafeTheme.values) _chip(label: theme.label, value: theme),
+        ],
+      ),
     );
   }
 
-  Widget _buildChip(
-    BuildContext context, {
-    required String label,
-    required CafeTheme? value,
-    required Color color,
-  }) {
+  Widget _chip({required String label, required CafeTheme? value}) {
     final isSelected = selected == value;
     return Padding(
       padding: const EdgeInsets.only(right: 8),
-      child: ChoiceChip(
-        label: Text(label),
-        selected: isSelected,
-        onSelected: (_) => onChanged(value),
-        selectedColor: color,
-        showCheckmark: false,
-        labelStyle: TextStyle(
-          fontWeight: FontWeight.w600,
-          color: isSelected ? Colors.white : AppColors.textPrimary,
-        ),
-        side: BorderSide(
-          color: isSelected ? color : AppColors.border,
+      child: GestureDetector(
+        onTap: () => onChanged(value),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          decoration: BoxDecoration(
+            color: isSelected ? AppColors.brand : AppColors.surface,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: isSelected ? AppColors.brand : AppColors.border),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12.5,
+              color: isSelected ? AppColors.background : const Color(0xFF5C4D3D),
+              fontWeight: FontWeight.w500,
+            ),
+          ),
         ),
       ),
     );
