@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/cafe.dart';
+import '../theme/app_theme.dart';
 
 /// null = "전체" 선택 상태를 의미합니다.
 class ThemeSelector extends StatelessWidget {
@@ -15,14 +16,19 @@ class ThemeSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final chips = <Widget>[
-      _buildChip(context, label: '전체', value: null),
+      _buildChip(context, label: '전체', value: null, color: AppColors.brand),
       for (final theme in CafeTheme.values)
-        _buildChip(context, label: theme.label, value: theme),
+        _buildChip(
+          context,
+          label: theme.label,
+          value: theme,
+          color: AppColors.themeColor(theme),
+        ),
     ];
 
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       child: Row(children: chips),
     );
   }
@@ -31,6 +37,7 @@ class ThemeSelector extends StatelessWidget {
     BuildContext context, {
     required String label,
     required CafeTheme? value,
+    required Color color,
   }) {
     final isSelected = selected == value;
     return Padding(
@@ -39,6 +46,15 @@ class ThemeSelector extends StatelessWidget {
         label: Text(label),
         selected: isSelected,
         onSelected: (_) => onChanged(value),
+        selectedColor: color,
+        showCheckmark: false,
+        labelStyle: TextStyle(
+          fontWeight: FontWeight.w600,
+          color: isSelected ? Colors.white : AppColors.textPrimary,
+        ),
+        side: BorderSide(
+          color: isSelected ? color : AppColors.border,
+        ),
       ),
     );
   }

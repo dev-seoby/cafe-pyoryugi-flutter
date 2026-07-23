@@ -13,6 +13,7 @@ dependencies:
   shared_preferences: ^2.2.3
   google_maps_flutter: ^2.6.1
   url_launcher: ^6.2.6
+  google_fonts: ^6.2.1
   # Firebase Analytics는 선택사항입니다. 붙이고 싶으면 아래 주석 해제하고
   # `flutterfire configure`로 프로젝트를 연결한 뒤 lib/services/analytics_service.dart의
   # AnalyticsService를 FirebaseAnalyticsService로 바꿔주세요.

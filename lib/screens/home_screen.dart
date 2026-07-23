@@ -8,6 +8,7 @@ import '../services/favorites_service.dart';
 import 'cafe_detail_screen.dart';
 import '../widgets/cafe_card.dart';
 import '../widgets/theme_selector.dart';
+import '../theme/app_theme.dart';
 
 class HomeScreen extends StatefulWidget {
   final AnalyticsService analytics;
@@ -90,12 +91,24 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('☕ 카페표류기'),
+        title: const Text('카페표류기'),
         actions: [
-          IconButton(
-            icon: Icon(_showMap ? Icons.view_list : Icons.map_outlined),
-            tooltip: _showMap ? '리스트로 보기' : '지도로 보기',
-            onPressed: () => setState(() => _showMap = !_showMap),
+          Padding(
+            padding: const EdgeInsets.only(right: 12),
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.brandLight,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: IconButton(
+                icon: Icon(
+                  _showMap ? Icons.view_agenda_outlined : Icons.map_outlined,
+                  color: AppColors.brand,
+                ),
+                tooltip: _showMap ? '리스트로 보기' : '지도로 보기',
+                onPressed: () => setState(() => _showMap = !_showMap),
+              ),
+            ),
           ),
         ],
       ),
@@ -111,7 +124,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildList() {
     final cafes = _filteredCafes;
     if (cafes.isEmpty) {
-      return const Center(child: Text('해당 테마의 카페가 아직 없어요'));
+      return Center(
+        child: Text(
+          '해당 테마의 카페가 아직 없어요',
+          style: TextStyle(color: AppColors.textMuted),
+        ),
+      );
     }
     return ListView.builder(
       padding: const EdgeInsets.only(top: 4, bottom: 24),
@@ -157,7 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
       case CafeTheme.ocean:
         return BitmapDescriptor.hueBlue;
       case CafeTheme.city:
-        return BitmapDescriptor.hueViolet;
+        return BitmapDescriptor.hueRose;
     }
   }
 }
