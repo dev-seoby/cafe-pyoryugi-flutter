@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../models/cafe.dart';
 import '../models/friend.dart';
+import '../services/auth_service.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/photo_placeholder.dart';
@@ -10,8 +11,15 @@ import 'friend_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   final AppState appState;
+  final AuthService authService;
+  final AppUser user;
 
-  const ProfileScreen({super.key, required this.appState});
+  const ProfileScreen({
+    super.key,
+    required this.appState,
+    required this.authService,
+    required this.user,
+  });
 
   void _openFriend(BuildContext context, Friend friend) {
     Navigator.of(context).push(
@@ -19,6 +27,23 @@ class ProfileScreen extends StatelessWidget {
         builder: (_) => FriendScreen(appState: appState, friendId: friend.id),
       ),
     );
+  }
+
+  Future<void> _confirmSignOut(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        title: const Text('로그아웃 할까요?'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('취소')),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('로그아웃')),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await authService.signOut();
+    }
   }
 
   @override
@@ -32,18 +57,35 @@ class ProfileScreen extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.only(bottom: 24),
               children: [
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Padding(
+                    padding: const EdgeInsets.only(right: 16, top: 4),
+                    child: IconButton(
+                      icon: const Icon(Icons.logout, size: 18, color: AppColors.textMuted),
+                      tooltip: '로그아웃',
+                      onPressed: () => _confirmSignOut(context),
+                    ),
+                  ),
+                ),
                 Column(
                   children: [
-                    const SizedBox(height: 16),
-                    Container(
-                      width: 76,
-                      height: 76,
-                      decoration: const BoxDecoration(shape: BoxShape.circle),
-                      clipBehavior: Clip.antiAlias,
-                      child: const PhotoPlaceholder(label: ''),
+                    ClipOval(
+                      child: user.photoUrl != null
+                          ? Image.network(
+                              user.photoUrl!,
+                              width: 76,
+                              height: 76,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, __, ___) => const PhotoPlaceholder(width: 76, height: 76, label: ''),
+                            )
+                          : const PhotoPlaceholder(width: 76, height: 76, label: ''),
                     ),
                     const SizedBox(height: 10),
-                    Text('이지우', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 19)),
+                    Text(
+                      user.displayName ?? user.email ?? '카페표류자',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(fontSize: 19),
+                    ),
                     const SizedBox(height: 3),
                     const Text('혼자 걷다 카페에 표류하는 중', style: TextStyle(fontSize: 12.5, color: AppColors.textMuted)),
                   ],

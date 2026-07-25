@@ -27,6 +27,29 @@ cd cafe_pyoryugi
 flutter pub get
 ```
 
+## 2-1. Firebase / 구글 로그인 설정 (필수 — 안 하면 로그인 화면에서 막힘)
+
+앱을 열면 제일 먼저 로그인 화면이 떠요. 카카오/네이버/애플 버튼은 아직 UI만 있는
+스텁이고, **구글 로그인만 실제로 동작**하는데 이것도 본인 Firebase 프로젝트를
+연결해야 작동합니다. 안 하면 로그인 화면은 뜨지만 버튼을 눌러도 로그인이 안 돼요.
+
+1. [Firebase 콘솔](https://console.firebase.google.com/)에서 새 프로젝트 생성
+2. Authentication → Sign-in method → **Google** 제공업체 사용 설정
+3. 터미널에서 FlutterFire CLI 설치 후 프로젝트 연결:
+   ```bash
+   dart pub global activate flutterfire_cli
+   flutterfire configure
+   ```
+   방금 만든 Firebase 프로젝트를 선택하고, 지원할 플랫폼(web 포함)을 고르면
+   `lib/firebase_options.dart`가 실제 값으로 자동 덮어써집니다.
+4. **웹에서 테스트할 경우**: Firebase 콘솔 → Authentication → Settings →
+   Authorized domains에 `localhost`와(배포 후에는) `dev-seoby.github.io`를 추가해주세요.
+   안 하면 구글 로그인 팝업이 도메인 불일치로 막힙니다.
+5. `flutter pub get` 후 다시 실행하면 구글 로그인이 실제로 동작합니다.
+
+로그인 없이 화면만 빨리 확인하고 싶다면, `lib/screens/auth_gate.dart`를 잠깐
+`RootShell(...)`로 바꿔서 게이트를 우회할 수도 있어요(테스트용 임시 방편).
+
 ## 3. 실행
 
 ```bash
@@ -62,6 +85,8 @@ flutter run              # 연결된 기기/시뮬레이터
 
 ## 지금 MVP에 들어있는 것
 
+- **로그인** — 카카오/네이버/구글/애플 4버튼 UI, 구글만 실제 동작(Firebase Auth) ·
+  `lib/screens/auth_screen.dart`, `lib/services/auth_service.dart`
 - **홈(발견)** — 검색 + 투어 테마 필터 + 카페 리스트 · `lib/screens/home_screen.dart`
 - **지도** — 카페 위치를 점으로 표시 + 리스트 · `lib/screens/map_screen.dart`
 - **즐겨찾기** — 2열 그리드 · `lib/screens/favorites_screen.dart`
@@ -92,12 +117,16 @@ flutter run              # 연결된 기기/시뮬레이터
 | 표류 기록(일기) 영속화 | 지금은 앱을 재시작하면 초기화됨(메모리 상태). 로컬 DB나 서버 저장이 다음 과제 |
 | 친구/팔로우 실제 연동 | 지금은 하드코딩된 친구 3명 + 로컬 팔로우 상태. 계정/서버 붙이면 실제 소셜 기능으로 확장 가능 |
 | 웹앱 배포 | GitHub Actions로 자동화 완료(`.github/workflows/deploy-web.yml`). Settings → Pages에서 Source를 Actions로 바꾸는 1회 설정만 남음 |
-| 개인정보처리방침 작성 | 즐겨찾기는 기기 로컬에만 저장되고, Firebase Analytics를 붙이면 그 시점부터 실제 수집이 시작되니 그 전에 작성 필요 |
+| 로그인/인증 | 구글 로그인 코드는 완료. 본인 Firebase 프로젝트 연결(`flutterfire configure`)만 하면 바로 동작. 카카오/네이버/애플은 스텁 |
+| 개인정보처리방침 작성 | **이제 진짜 급해짐** — 구글 로그인으로 이름·이메일·프로필사진을 실제로 수집하기 시작했으므로, 서비스를 실제로 열기 전에 반드시 작성 필요 |
 
 ## 실행 전 꼭 확인할 것
 
 - `cafes_seed.dart`의 카페 9곳은 디자인 프로토타입에서 가져온 예시 데이터입니다.
   실서비스 전에 실제 리서치한 카페 목록으로 교체해주세요.
-- 표류 기록(일기)·즐겨찾기 모두 로그인 없는 로컬/메모리 상태라 개인정보 이슈가
-  거의 없지만, 서버 저장이나 Firebase Analytics를 붙이는 순간부터는
-  개인정보처리방침이 필요해집니다.
+- 표류 기록(일기)·즐겨찾기는 여전히 로컬/메모리 상태지만, **로그인 자체는 이제
+  실제 개인정보(구글 이름·이메일·프로필사진)를 수집합니다.** 지인 베타 테스트라도
+  시작하기 전에 최소한의 개인정보처리방침 문구는 준비해두는 걸 권장해요.
+- CI(GitHub Actions)에서 `flutter build web`은 `lib/firebase_options.dart`가
+  더미값이어도 정상적으로 빌드됩니다(컴파일 타임에는 문제 없음, 런타임에 로그인
+  시도할 때만 실패). 즉 Firebase 설정 전에 푸시해도 배포 자체는 깨지지 않아요.

@@ -13,11 +13,15 @@ dependencies:
   shared_preferences: ^2.2.3
   url_launcher: ^6.2.6
   google_fonts: ^6.2.1
-  # Firebase Analytics는 선택사항입니다. 붙이고 싶으면 아래 주석 해제하고
-  # `flutterfire configure`로 프로젝트를 연결한 뒤 lib/services/analytics_service.dart의
-  # AnalyticsService를 FirebaseAnalyticsService로 바꿔주세요.
-  # firebase_core: ^2.32.0
-  # firebase_analytics: ^10.10.7
+  # 구글 로그인용. 실제 동작하려면 README의 "Firebase / 구글 로그인 설정" 섹션대로
+  # 본인 Firebase 프로젝트를 만들고 `flutterfire configure`를 실행해야 합니다.
+  firebase_core: ^3.6.0
+  firebase_auth: ^5.3.1
+  google_sign_in: ^6.2.1
+  # Firebase Analytics도 같은 프로젝트에 붙이고 싶으면 주석 해제하고
+  # lib/services/analytics_service.dart의 AnalyticsService를
+  # FirebaseAnalyticsService로 바꿔주세요.
+  # firebase_analytics: ^11.3.3
 
 dev_dependencies:
   flutter_test:

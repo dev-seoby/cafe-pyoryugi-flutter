@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../services/auth_service.dart';
 import '../state/app_state.dart';
 import '../theme/app_theme.dart';
 import 'favorites_screen.dart';
@@ -11,8 +12,15 @@ import 'write_screen.dart';
 /// 하단 5탭(홈/지도/글쓰기FAB/즐겨찾기/프로필) 네비게이션을 담당하는 셸.
 class RootShell extends StatefulWidget {
   final AppState appState;
+  final AuthService authService;
+  final AppUser user;
 
-  const RootShell({super.key, required this.appState});
+  const RootShell({
+    super.key,
+    required this.appState,
+    required this.authService,
+    required this.user,
+  });
 
   @override
   State<RootShell> createState() => _RootShellState();
@@ -27,7 +35,7 @@ class _RootShellState extends State<RootShell> {
       HomeScreen(appState: widget.appState),
       MapScreen(appState: widget.appState),
       FavoritesScreen(appState: widget.appState),
-      ProfileScreen(appState: widget.appState),
+      ProfileScreen(appState: widget.appState, authService: widget.authService, user: widget.user),
     ];
 
     return Scaffold(
