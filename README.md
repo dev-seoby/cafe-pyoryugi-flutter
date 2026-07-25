@@ -38,6 +38,28 @@ flutter run              # 연결된 기기/시뮬레이터
 지도 화면은 실제 지도 SDK 없이, 카페의 상대 위치(0~100% 좌표)를 격자 배경 위에
 점으로 찍어 보여주는 방식이라 별도 API 키 설정 없이 바로 실행됩니다.
 
+## 3-1. 실기기에서 확인하기 (지인 테스트용)
+
+지인한테 보여줄 땐 시뮬레이터보다 실기기가 훨씬 체감이 좋아요.
+
+- **iPhone**: 케이블로 연결 → Xcode에서 해당 기기를 신뢰(trust) → `flutter run` 실행 시
+  기기 목록에 뜨면 선택. 무료 Apple ID로도 실행은 되지만 앱이 7일마다 만료되니,
+  그 안에 다시 실행하거나 유료 개발자 계정으로 서명하면 됩니다.
+- **Android**: 휴대폰 설정에서 개발자 옵션 → USB 디버깅 켜기 → 케이블 연결 →
+  `flutter devices`로 잡히는지 확인 → `flutter run`.
+- 둘 다 번거로우면 아래 4번의 웹 배포 링크를 공유하는 게 가장 빠릅니다(설치 없이 브라우저로 바로 확인 가능).
+
+## 4. 웹 배포 (GitHub Pages, 자동)
+
+`main` 브랜치에 푸시하면 `.github/workflows/deploy-web.yml`이 자동으로
+`flutter build web` → GitHub Pages 배포까지 해줍니다. 최초 1회만 아래 설정이 필요해요.
+
+1. GitHub 리포 → **Settings → Pages** → Source를 **GitHub Actions**로 변경
+2. `main`에 푸시(또는 Actions 탭에서 워크플로우 수동 실행)
+3. 몇 분 후 `https://dev-seoby.github.io/cafe-pyoryugi-flutter/` 에서 접속 확인
+
+링크 하나로 공유되니, 지인 베타 테스트는 이 URL로 진행하면 됩니다.
+
 ## 지금 MVP에 들어있는 것
 
 - **홈(발견)** — 검색 + 투어 테마 필터 + 카페 리스트 · `lib/screens/home_screen.dart`
@@ -69,7 +91,7 @@ flutter run              # 연결된 기기/시뮬레이터
 | 분석 툴 연동 | 이벤트 훅은 만들어짐. `firebase_analytics` 붙여서 `AnalyticsService`를 실제로 구현하면 완료 |
 | 표류 기록(일기) 영속화 | 지금은 앱을 재시작하면 초기화됨(메모리 상태). 로컬 DB나 서버 저장이 다음 과제 |
 | 친구/팔로우 실제 연동 | 지금은 하드코딩된 친구 3명 + 로컬 팔로우 상태. 계정/서버 붙이면 실제 소셜 기능으로 확장 가능 |
-| 웹앱 배포 | Flutter는 `flutter build web`으로 웹 빌드도 나와서, 네이티브 앱과 별개로 Vercel/Netlify에 웹 버전도 올릴 수 있음 |
+| 웹앱 배포 | GitHub Actions로 자동화 완료(`.github/workflows/deploy-web.yml`). Settings → Pages에서 Source를 Actions로 바꾸는 1회 설정만 남음 |
 | 개인정보처리방침 작성 | 즐겨찾기는 기기 로컬에만 저장되고, Firebase Analytics를 붙이면 그 시점부터 실제 수집이 시작되니 그 전에 작성 필요 |
 
 ## 실행 전 꼭 확인할 것
