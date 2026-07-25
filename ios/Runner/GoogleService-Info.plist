@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>13834925513-o9b3aqnqvdpd289q080io1abno4u7fnf.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.13834925513-o9b3aqnqvdpd289q080io1abno4u7fnf</string>
+	<key>API_KEY</key>
+	<string>AIzaSyCRkuCkOwWY1FAzNU6DfjDxYTorON4SVcE</string>
+	<key>GCM_SENDER_ID</key>
+	<string>13834925513</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.example.cafePyoryugi</string>
+	<key>PROJECT_ID</key>
+	<string>cafe-pyoryugi</string>
+	<key>STORAGE_BUCKET</key>
+	<string>cafe-pyoryugi.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:13834925513:ios:bcf40c521bd0947a5b2418</string>
+</dict>
+</plist>

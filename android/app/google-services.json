@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "13834925513",
+    "project_id": "cafe-pyoryugi",
+    "storage_bucket": "cafe-pyoryugi.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:13834925513:android:e252889e3404e3e15b2418",
+        "android_client_info": {
+          "package_name": "com.example.cafe_pyoryugi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "13834925513-5dc9mvgbhgvrkrv1enfafric02d4frpp.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdsLNpDx206CZ8FpnIryvjUmj5XkvhI3E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "13834925513-5dc9mvgbhgvrkrv1enfafric02d4frpp.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "13834925513-o9b3aqnqvdpd289q080io1abno4u7fnf.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.cafePyoryugi"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

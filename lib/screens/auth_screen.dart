@@ -23,7 +23,8 @@ class _AuthScreenState extends State<AuthScreen> {
     try {
       await widget.authService.signIn(provider);
     } on ProviderNotReadyException {
-      _showMessage('${provider.buttonLabel.replaceAll('로 시작하기', '').replaceAll('로 계속하기', '')} 로그인은 아직 준비 중이에요');
+      _showMessage(
+          '${provider.buttonLabel.replaceAll('로 시작하기', '').replaceAll('로 계속하기', '')} 로그인은 아직 준비 중이에요');
     } catch (e) {
       _showMessage('로그인에 실패했어요. Firebase 설정을 확인해주세요.');
     } finally {
@@ -59,16 +60,25 @@ class _AuthScreenState extends State<AuthScreen> {
                     Container(
                       width: 88,
                       height: 88,
-                      decoration: const BoxDecoration(color: AppColors.brand, shape: BoxShape.circle),
-                      child: const Icon(Icons.coffee_rounded, color: AppColors.background, size: 42),
+                      decoration: const BoxDecoration(
+                          color: AppColors.brand, shape: BoxShape.circle),
+                      child: const Icon(Icons.coffee_rounded,
+                          color: AppColors.background, size: 42),
                     ),
                     const SizedBox(height: 18),
-                    Text('카페표류기', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 27)),
+                    Text('카페표류기',
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleLarge
+                            ?.copyWith(fontSize: 27)),
                     const SizedBox(height: 8),
                     const Text(
-                      '오늘도 어딘가에 잠시 정박한\n\n당신의 카페 기록',
+                      '오늘도 어딘가에 잠시 정박한\n\n우리의 최고의 기억',
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 13, color: AppColors.textMuted, height: 1.6),
+                      style: TextStyle(
+                          fontSize: 13,
+                          color: AppColors.textMuted,
+                          height: 1.6),
                     ),
                   ],
                 ),
@@ -80,7 +90,9 @@ class _AuthScreenState extends State<AuthScreen> {
                     background: const Color(0xFFFEE500),
                     textColor: AppColors.textPrimary,
                     icon: Icons.chat_bubble_rounded,
-                    onTap: _loading ? null : () => _handleTap(SocialProvider.kakao),
+                    onTap: _loading
+                        ? null
+                        : () => _handleTap(SocialProvider.kakao),
                   ),
                   const SizedBox(height: 11),
                   _SocialButton(
@@ -88,7 +100,9 @@ class _AuthScreenState extends State<AuthScreen> {
                     background: const Color(0xFF03C75A),
                     textColor: Colors.white,
                     icon: Icons.font_download_outlined,
-                    onTap: _loading ? null : () => _handleTap(SocialProvider.naver),
+                    onTap: _loading
+                        ? null
+                        : () => _handleTap(SocialProvider.naver),
                   ),
                   const SizedBox(height: 11),
                   _SocialButton(
@@ -98,7 +112,9 @@ class _AuthScreenState extends State<AuthScreen> {
                     border: AppColors.border,
                     icon: Icons.g_mobiledata_rounded,
                     loading: _loading,
-                    onTap: _loading ? null : () => _handleTap(SocialProvider.google),
+                    onTap: _loading
+                        ? null
+                        : () => _handleTap(SocialProvider.google),
                   ),
                   const SizedBox(height: 11),
                   _SocialButton(
@@ -106,7 +122,9 @@ class _AuthScreenState extends State<AuthScreen> {
                     background: Colors.black,
                     textColor: Colors.white,
                     icon: Icons.apple,
-                    onTap: _loading ? null : () => _handleTap(SocialProvider.apple),
+                    onTap: _loading
+                        ? null
+                        : () => _handleTap(SocialProvider.apple),
                   ),
                   const SizedBox(height: 14),
                   const Text(
@@ -162,12 +180,17 @@ class _SocialButton extends StatelessWidget {
               SizedBox(
                 width: 16,
                 height: 16,
-                child: CircularProgressIndicator(strokeWidth: 2, color: textColor),
+                child:
+                    CircularProgressIndicator(strokeWidth: 2, color: textColor),
               )
             else ...[
               Icon(icon, size: 17, color: textColor),
               const SizedBox(width: 8),
-              Text(label, style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600, color: textColor)),
+              Text(label,
+                  style: TextStyle(
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w600,
+                      color: textColor)),
             ],
           ],
         ),
