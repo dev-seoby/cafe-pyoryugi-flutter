@@ -116,7 +116,7 @@ flutter run              # 연결된 기기/시뮬레이터
 | 분석 툴 연동 | 이벤트 훅은 만들어짐. `firebase_analytics` 붙여서 `AnalyticsService`를 실제로 구현하면 완료 |
 | 표류 기록(일기) 영속화 | 지금은 앱을 재시작하면 초기화됨(메모리 상태). 로컬 DB나 서버 저장이 다음 과제 |
 | 친구/팔로우 실제 연동 | 지금은 하드코딩된 친구 3명 + 로컬 팔로우 상태. 계정/서버 붙이면 실제 소셜 기능으로 확장 가능 |
-| 웹앱 배포 | GitHub Actions로 자동화 완료(`.github/workflows/deploy-web.yml`). Settings → Pages에서 Source를 Actions로 바꾸는 1회 설정만 남음 |
+| 웹앱 배포 | 완료 — GitHub Actions 자동 배포(`.github/workflows/deploy-web.yml`) + Pages Source를 Actions로 전환 완료. `https://dev-seoby.github.io/cafe-pyoryugi-flutter/` |
 | 로그인/인증 | 구글 로그인 코드는 완료. 본인 Firebase 프로젝트 연결(`flutterfire configure`)만 하면 바로 동작. 카카오/네이버/애플은 스텁 |
 | 개인정보처리방침 작성 | **이제 진짜 급해짐** — 구글 로그인으로 이름·이메일·프로필사진을 실제로 수집하기 시작했으므로, 서비스를 실제로 열기 전에 반드시 작성 필요 |
 

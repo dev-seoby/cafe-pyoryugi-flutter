@@ -1,13 +1,10 @@
-// 이 파일은 자리표시자(placeholder)입니다.
+// web은 Firebase 콘솔(프로젝트 설정 → 내 앱 → 웹 앱)에서 값을 직접 복사해 채웠습니다
+// (flutterfire configure CLI가 두 번 다 중간에 실패해서 수동으로 넣었어요).
 //
-// 실제로 구글 로그인이 동작하게 하려면, README의 "Firebase / 구글 로그인 설정"
-// 섹션을 따라 본인 Firebase 프로젝트에서 아래 명령을 실행하세요:
-//
-//   dart pub global activate flutterfire_cli
-//   flutterfire configure
-//
-// 이 명령을 실행하면 이 파일 전체가 실제 프로젝트 값으로 자동 덮어써집니다.
-// (지금 아래 값들은 전부 더미값이라 이 상태로는 로그인이 실패합니다 — 화면 UI 확인은 가능합니다.)
+// android/ios는 아직 자리표시자(REPLACE_ME)입니다. 그 플랫폼에서 실제로 로그인이
+// 되게 하려면 flutterfire configure를 다시 돌리거나(안드로이드는 이미
+// android/app/google-services.json이 있으니 CLI가 성공하면 자동으로 채워집니다),
+// Firebase 콘솔에서 해당 플랫폼 값을 복사해 아래 android/ios 블록에 같은 방식으로 넣어주세요.
 
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
@@ -29,12 +26,13 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'REPLACE_ME',
-    appId: 'REPLACE_ME',
-    messagingSenderId: 'REPLACE_ME',
-    projectId: 'REPLACE_ME',
-    authDomain: 'REPLACE_ME.firebaseapp.com',
-    storageBucket: 'REPLACE_ME.appspot.com',
+    apiKey: 'AIzaSyDPXSzuZekTjhpk0YEqYEokyB8TFzdqF_w',
+    appId: '1:13834925513:web:c3ed215b521fc9e25b2418',
+    messagingSenderId: '13834925513',
+    projectId: 'cafe-pyoryugi',
+    authDomain: 'cafe-pyoryugi.firebaseapp.com',
+    storageBucket: 'cafe-pyoryugi.firebasestorage.app',
+    measurementId: 'G-3280FPQ2CK',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
